@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PND 2026–2030 · La Patria Milagro · Mapa interactivo</title>
+<meta name="description" content="Mapa interactivo de competitividad, innovación y emprendimiento: responsables, sectores, temáticas y párrafos originales.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="portada">
+  <img class="portada-bandera" src="bandera.webp" alt="">
+  <img class="portada-logo" src="logo-dnp.png" alt="Departamento Nacional de Planeación (DNP)">
+  <div class="portada-texto">
+    <h1 id="titulo"></h1>
+    <p class="lema" id="lema"></p>
+    <p class="subtitulo" id="subtitulo"></p>
+    <div class="tricolor" aria-hidden="true"></div>
+    <p class="direccion" id="direccion"></p>
+  </div>
+</header>
+
+<aside class="general" aria-label="Enfoque general">
+  <div class="general-in">
+    <span class="general-etq">Enfoque general</span>
+    <p class="general-txt">Una economía <b>más diversificada, sofisticada y competitiva</b>, con confianza empresarial, inversión privada y un Estado austero y eficaz.</p>
+    <div class="general-prop">
+      <span>↑ Aumentar la inversión</span>
+      <span>↑ Elevar la productividad</span>
+    </div>
+    <button type="button" class="btn btn-amarillo" data-abrir="general">Ver párrafos originales</button>
+  </div>
+</aside>
+
+<main>
+  <section class="dimensiones" id="dimensiones" aria-label="Dimensiones"></section>
+
+  <section class="filtros" aria-label="Filtros">
+    <label class="campo campo-busca"><span>Buscar</span>
+      <input type="search" id="f-q" placeholder="Palabra, programa o entidad…" autocomplete="off"></label>
+    <label class="campo"><span>Responsable</span><select id="f-resp"></select></label>
+    <label class="campo"><span>Rol del responsable</span>
+      <select id="f-rol">
+        <option value="">Cualquier rol</option>
+        <option value="lidera">Lidera</option>
+        <option value="coordina">Coordina / articula</option>
+        <option value="apoya">Apoya / participa</option>
+      </select></label>
+    <label class="campo"><span>Sector o contexto</span><select id="f-sector"></select></label>
+    <label class="campo"><span>Temática</span><select id="f-tema"></select></label>
+    <label class="campo"><span>Tipo de párrafo</span><select id="f-tipo"></select></label>
+  </section>
+
+  <div class="estado">
+    <p id="conteo" aria-live="polite"></p>
+    <div id="chips" class="chips"></div>
+    <div class="estado-acc">
+      <button type="button" class="btn" id="limpiar">Limpiar filtros</button>
+      <button type="button" class="btn" id="exportar">Descargar selección (CSV)</button>
+    </div>
+  </div>
+
+  <nav class="vistas" role="tablist" aria-label="Vistas">
+    <button role="tab" data-vista="mapa">Mapa de conexiones</button>
+    <button role="tab" data-vista="responsables">Responsables</button>
+    <button role="tab" data-vista="matriz">Matriz</button>
+    <button role="tab" data-vista="temas">Temas</button>
+    <button role="tab" data-vista="texto">Texto original</button>
+  </nav>
+
+  <section id="vista" class="vista" role="tabpanel"></section>
+</main>
+
+<footer>
+  <div class="tricolor" aria-hidden="true"></div>
+  <p>Visualización de consulta elaborada a partir del extracto «PND.docx» del Plan Nacional de Desarrollo 2026–2030. La clasificación por responsables, sectores y temáticas es analítica y no constituye una publicación oficial.</p>
+  <p id="fecha"></p>
+</footer>
+
+<div class="velo" id="velo" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-titulo" hidden></aside>
+<div class="globo" id="globo" hidden></div>
+
+<noscript><p style="padding:2rem">Esta página requiere JavaScript.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
